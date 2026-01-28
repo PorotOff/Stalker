@@ -8,22 +8,18 @@ public class Follower : MonoBehaviour
 
     private Rigidbody _rigidbody;
 
-    private FollowLimiter _followLimiter;
-
     private Vector3 _velocity;
 
     private void Awake()
     {
         _rigidbody = GetComponent<Rigidbody>();
-
-        _followLimiter = new FollowLimiter(_minFollowDistance);
     }
 
     public void Follow(Vector3 targetPosition)
     {
         float yVelocity = _rigidbody.velocity.y;
 
-        if (_followLimiter.IsReached(transform.position, targetPosition) == false)
+        if (IsMinFollowDistanceReached(transform.position, targetPosition) == false)
         {
             _velocity = transform.forward * _speed;
         }
@@ -34,5 +30,10 @@ public class Follower : MonoBehaviour
 
         _velocity.y = yVelocity;
         _rigidbody.velocity = _velocity;
+    }
+
+    public bool IsMinFollowDistanceReached(Vector3 current, Vector3 target)
+    {
+        return (target - current).sqrMagnitude < _minFollowDistance;
     }
 }
